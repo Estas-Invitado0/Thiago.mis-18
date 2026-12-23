@@ -1,0 +1,42 @@
+CONFIGURAR EL SISTEMA DE ASISTENCIA DE THIAGO
+============================================
+
+Archivos incluidos:
+- index.html: invitación y formulario de confirmación.
+- respuestas.html: panel familiar con lista, actualización y descarga CSV.
+- google-apps-script.js: servicio que guarda y consulta respuestas en Google Sheets.
+
+CONFIGURACIÓN (UNA VEZ PARA ESTE EVENTO)
+----------------------------------------
+Usá una hoja de cálculo nueva y distinta de la de Magali.
+
+1. En Google Sheets, creá una hoja nueva. Copiá su ID desde el enlace:
+   es el texto entre /d/ y /edit.
+2. En esa hoja, abrí Extensiones > Apps Script y pegá google-apps-script.js
+   en Code.gs.
+3. En Code.gs, reemplazá PEGAR_ID_DE_LA_HOJA por el ID de la hoja.
+4. La clave actual del panel ya está configurada como thiago2027 en el script
+   local y en respuestas.html. Al pegar el script en Code.gs, conservá ese valor.
+   Si decidís cambiarla, actualizala también en respuestas.html.
+5. Si querés recibir avisos por correo, escribí el correo en NOTIFICATION_EMAIL.
+   Si lo dejás vacío, las respuestas igual se guardan en la hoja.
+6. Guardá el proyecto. Ejecutá setupRsvpSheet y autorizá los permisos.
+7. Implementar > Nueva implementación > Aplicación web:
+   - Ejecutar como: tu cuenta.
+   - Quién tiene acceso: cualquier persona.
+8. Implementá y copiá la URL terminada en /exec.
+9. Pegá esa URL en RSVP_WEB_APP_URL, tanto en index.html como en respuestas.html.
+10. Publicá index.html, respuestas.html y los recursos de asset en el mismo sitio.
+    Compartí index.html con los invitados y respuestas.html solo con la familia.
+
+En una futura actualización, editá la implementación existente y elegí Nueva
+versión para conservar su URL.
+
+PRUEBA Y PRIVACIDAD
+-------------------
+Probá el formulario con un nombre propio y verificá la fila en la hoja; luego
+eliminá esa respuesta de prueba. El navegador no puede verificar el resultado
+final del envío porque el formulario usa no-cors.
+
+La clave del panel se incluye en respuestas.html y solo evita visitas casuales;
+no es una contraseña segura. No guardes datos sensibles en esta hoja.

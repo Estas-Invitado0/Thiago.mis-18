@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08070a">
+  <title>Lista de asistencia | Thiago Alexander</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --background: #08070a;
+      --surface: #141114;
+      --surface-raised: #1b1519;
+      --ink: #e1dadd;
+      --muted: #bdb5ba;
+      --accent: #8b3c58;
+      --accent-dark: #63253b;
+      --line: rgba(128, 107, 117, .38);
+      font-family: Montserrat, Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      padding: 24px 16px;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse at top, rgba(99, 37, 59, .2), transparent 55%),
+        var(--background);
+    }
+
+    main {
+      width: min(100%, 760px);
+      margin: 0 auto;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: clamp(22px, 5vw, 40px);
+      background: rgba(20, 17, 20, .96);
+      box-shadow: 0 16px 45px rgba(0, 0, 0, .35);
+    }
+
+    .eyebrow {
+      margin: 0 0 8px;
+      color: #c493a5;
+      font-size: .75rem;
+      letter-spacing: .2em;
+      text-align: center;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      font: 500 clamp(2rem, 8vw, 3.2rem)/1.1 Georgia, serif;
+      text-align: center;
+    }
+
+    .subtitle {
+      margin: 12px 0 28px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .card {
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: clamp(16px, 4vw, 26px);
+      background: var(--surface-raised);
+    }
+
+    .login-card {
+      width: min(100%, 440px);
+      margin: 0 auto;
+    }
+
+    h2 {
+      margin: 0 0 18px;
+      color: #d3a9b8;
+      font: 500 1.45rem Georgia, serif;
+    }
+
+    label {
+      display: grid;
+      gap: 7px;
+      color: var(--muted);
+      font-size: .92rem;
+    }
+
+    input {
+      width: 100%;
+      min-height: 48px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      padding: 10px 12px;
+      color: var(--ink);
+      background: #100d10;
+      font: inherit;
+    }
+
+    button {
+      min-height: 46px;
+      border: 1px solid #80616b;
+      border-radius: 999px;
+      padding: 9px 18px;
+      color: var(--ink);
+      background: linear-gradient(135deg, #68243a, #50172d);
+      font: inherit;
+      cursor: pointer;
+    }
+
+    button:focus-visible,
+    input:focus-visible {
+      outline: 3px solid #9b536d;
+      outline-offset: 3px;
+    }
+
+    button:disabled { cursor: wait; opacity: .65; }
+    .login-card button { width: 100%; margin-top: 16px; }
+    .status { min-height: 1.5em; margin: 12px 0 0; color: var(--muted); font-size: .9rem; }
+    .status.error { color: #f0a5a5; }
+    .list-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+    .list-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .list-heading h2 { margin: 0; }
+    .list-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; margin-bottom: 14px; color: var(--muted); font-size: .9rem; }
+    .count { color: #d3a9b8; font-weight: 600; }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 9px; }
+    table { width: 100%; border-collapse: collapse; text-align: left; }
+    th, td { padding: 12px 14px; }
+    th { color: #d3a9b8; font-size: .76rem; letter-spacing: .08em; text-transform: uppercase; background: #21171c; }
+    td { border-top: 1px solid var(--line); }
+    tbody tr:nth-child(even) { background: rgba(255, 255, 255, .025); }
+    .empty { padding: 24px 12px; color: var(--muted); text-align: center; }
+    .footer { margin: 22px 0 0; color: var(--muted); font-size: .85rem; line-height: 1.6; text-align: center; }
+    [hidden] { display: none !important; }
+
+    @media (max-width: 480px) {
+      body { padding: 12px 10px; }
+      th, td { padding: 10px 8px; font-size: .85rem; }
+      th { font-size: .68rem; }
+      .list-heading { align-items: flex-start; flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="eyebrow">18 años de Thiago Alexander</p>
+    <h1>Lista de asistencia</h1>
+    <p class="subtitle">Confirmaciones para el festejo.</p>
+
+    <form class="card login-card" id="login-form">
+      <h2>Acceso para la familia</h2>
+      <label for="access-code">Clave de acceso
+        <input id="access-code" type="password" autocomplete="current-password" required>
+      </label>
+      <button id="login-button" type="submit">Ver confirmaciones</button>
+      <p class="status" id="login-status" role="status" aria-live="polite"></p>
+    </form>
+
+    <section class="card" id="attendance-panel" aria-labelledby="attendance-title" hidden>
+      <div class="list-heading">
+        <h2 id="attendance-title">Confirmaciones</h2>
+        <div class="list-actions">
+          <button id="download-button" type="button">Descargar planilla</button>
+          <button id="logout-button" type="button">Cerrar</button>
+        </div>
+      </div>
+      <div class="list-meta">
+        <span id="attendance-count" class="count">0 respuestas</span>
+        <span id="refresh-status" role="status" aria-live="polite">Se actualizará cada minuto</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Fecha</th><th>Nombre</th><th>Apellido</th></tr></thead>
+          <tbody id="attendance-rows"></tbody>
+        </table>
+      </div>
+      <p class="status" id="panel-status" role="status" aria-live="polite"></p>
+    </section>
+    <p class="footer"> No compartir esta página fuera de la familia. </p>
+  </main>
+
+  <script>
+    const PANEL_ACCESS_CODE = "thiago2027";
+    const RSVP_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxrjRXX3nFOf-AQJHuv1dXUXWzCoF1p1uu_ihSFsGwGPJ58ARaA58fi9-NUp6tqJooI5A/exec";
+    const loginForm = document.getElementById("login-form");
+    const loginButton = document.getElementById("login-button");
+    const loginStatus = document.getElementById("login-status");
+    const attendancePanel = document.getElementById("attendance-panel");
+    const attendanceRows = document.getElementById("attendance-rows");
+    const attendanceCount = document.getElementById("attendance-count");
+    const refreshStatus = document.getElementById("refresh-status");
+    const panelStatus = document.getElementById("panel-status");
+    const downloadButton = document.getElementById("download-button");
+    let loadedRows = [];
+    let refreshTimer;
+    let requestTimeout;
+
+    window.rsvpCallback = (result) => {
+      window.clearTimeout(requestTimeout);
+      loginButton.disabled = false;
+      document.getElementById("rsvp-data-request")?.remove();
+
+      if (result.error) {
+        const status = loginForm.hidden ? panelStatus : loginStatus;
+        status.className = "status error";
+        status.textContent = result.error;
+        return;
+      }
+
+      loadedRows = result.rows;
+      renderRows(result.rows);
+      loginForm.hidden = true;
+      attendancePanel.hidden = false;
+      loginStatus.textContent = "";
+      panelStatus.textContent = "";
+      refreshStatus.textContent = `Actualizado ${new Date().toLocaleTimeString("es-AR", { hour: "2-digit", minute: "2-digit" })} · Se actualiza cada minuto`;
+      if (!refreshTimer) refreshTimer = window.setInterval(loadRows, 60000);
+    };
+
+    function renderRows(rows) {
+      attendanceRows.replaceChildren();
+      attendanceCount.textContent = `${rows.length} ${rows.length === 1 ? "respuesta" : "respuestas"}`;
+      if (rows.length === 0) {
+        const row = document.createElement("tr");
+        const cell = document.createElement("td");
+        cell.colSpan = 3;
+        cell.className = "empty";
+        cell.textContent = "Todavía no hay confirmaciones.";
+        row.appendChild(cell);
+        attendanceRows.appendChild(row);
+        return;
+      }
+
+      for (const item of [...rows].reverse()) {
+        const row = document.createElement("tr");
+        for (const value of [item.date, item.firstName, item.lastName]) {
+          const cell = document.createElement("td");
+          cell.textContent = value;
+          row.appendChild(cell);
+        }
+        attendanceRows.appendChild(row);
+      }
+    }
+
+    downloadButton.addEventListener("click", () => {
+      const rows = [
+        ["Fecha", "Nombre", "Apellido"],
+        ...[...loadedRows].reverse().map((item) => [item.date, item.firstName, item.lastName])
+      ];
+      const csv = "\uFEFF" + rows.map((row) => row.map((value) => {
+        let cell = String(value ?? "");
+        if (/^[=+\-@\t\r]/.test(cell)) cell = `'${cell}`;
+        return `"${cell.replace(/"/g, '""')}"`;
+      }).join(",")).join("\r\n");
+      const url = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "confirmaciones-thiago-alexander.csv";
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+    });
+
+    function loadRows() {
+      const isInitialLoad = !loginForm.hidden;
+      document.getElementById("rsvp-data-request")?.remove();
+      if (isInitialLoad) {
+        loginButton.disabled = true;
+        loginStatus.className = "status";
+        loginStatus.textContent = "Conectando...";
+      } else {
+        refreshStatus.textContent = "Actualizando...";
+      }
+
+      const script = document.createElement("script");
+      script.id = "rsvp-data-request";
+      script.src = `${RSVP_WEB_APP_URL}?action=rows&accessCode=${encodeURIComponent(PANEL_ACCESS_CODE)}&callback=rsvpCallback&v=${Date.now()}`;
+      script.onerror = () => {
+        window.clearTimeout(requestTimeout);
+        loginButton.disabled = false;
+        const status = isInitialLoad ? loginStatus : panelStatus;
+        status.className = "status error";
+        status.textContent = "No se pudo conectar. Revisá el enlace del servicio y la conexión.";
+        script.remove();
+      };
+      document.head.appendChild(script);
+      requestTimeout = window.setTimeout(() => script.onerror(), 15000);
+    }
+
+    loginForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      if (document.getElementById("access-code").value !== PANEL_ACCESS_CODE) {
+        loginStatus.className = "status error";
+        loginStatus.textContent = "Clave incorrecta.";
+        return;
+      }
+      if (!RSVP_WEB_APP_URL.startsWith("https://script.google.com/macros/s/")) {
+        loginStatus.className = "status error";
+        loginStatus.textContent = "Todavía falta configurar la conexión a la hoja.";
+        return;
+      }
+      loadRows();
+    });
+
+    document.getElementById("logout-button").addEventListener("click", () => {
+      if (refreshTimer) window.clearInterval(refreshTimer);
+      refreshTimer = undefined;
+      window.clearTimeout(requestTimeout);
+      document.getElementById("rsvp-data-request")?.remove();
+      attendanceRows.replaceChildren();
+      document.getElementById("access-code").value = "";
+      loadedRows = [];
+      loginForm.hidden = false;
+      attendancePanel.hidden = true;
+      loginStatus.textContent = "";
+      panelStatus.textContent = "";
+    });
+  </script>
+</body>
+</html>
