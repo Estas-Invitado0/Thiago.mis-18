@@ -845,6 +845,38 @@ body.music-playing .backdrop::before{
 
 }
 
+.reserved-color-note{
+
+    margin-bottom:0;
+
+}
+
+.burgundy-swatches{
+
+    display:flex;
+    justify-content:center;
+    gap:12px;
+    margin:18px auto 0;
+
+}
+
+.burgundy-swatches span{
+
+    display:block;
+    width:27px;
+    height:27px;
+    border:1px solid rgba(225,218,221,.8);
+    border-radius:50%;
+    box-shadow:0 0 10px rgba(104,36,58,.35);
+
+}
+
+.burgundy-swatches span:nth-child(1){ background:#3A0D1D; }
+.burgundy-swatches span:nth-child(2){ background:#501329; }
+.burgundy-swatches span:nth-child(3){ background:#68243A; }
+.burgundy-swatches span:nth-child(4){ background:#812B43; }
+.burgundy-swatches span:nth-child(5){ background:#9A344D; }
+
 .info{
 
     font-size:18px;
@@ -971,15 +1003,7 @@ body.music-playing .backdrop::before{
 
 }
 
-.cooler-note{
 
-    margin:16px auto 0;
-    color:#D0C8CD;
-    font-family:'Cinzel',serif;
-    font-size:15px;
-    line-height:1.7;
-
-}
 
 /* =========================================
    COUNTDOWN
@@ -1682,8 +1706,6 @@ FIESTA
   Chimbas, San Juan
 </div>
 
-<p class="cooler-note"><strong>Hielera en mano</strong><br>(bebida alcohólica)</p>
-
 <a class="gold-btn"
 href="https://maps.app.goo.gl/irP9MfUPApKF3a6Q9?g_st=aw"
 target="_blank">
@@ -1710,7 +1732,14 @@ Hagamos que sea una noche inolvidable.
   </div>
   <div class="section-sub">Vestido / Traje</div>
   <div class="section-sub">ESTRICTAMENTE FORMAL</div>
-  <div class="section-sub">EL COLOR BORDÓ QUEDA RESERVADO PARA EL CUMPLEAÑERO</div>
+  <div class="section-sub reserved-color-note">EL COLOR BORDÓ QUEDA RESERVADO PARA EL CUMPLEAÑERO</div>
+  <div class="burgundy-swatches" role="img" aria-label="Distintas tonalidades de bordó reservadas para el cumpleañero">
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
 </div>
 
 </div>
